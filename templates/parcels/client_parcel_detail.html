@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block title %}Parcel= {{ parcel.tracking_number }}{% endblock %}
+
+{% block content %}
+    <h2>Parcel {{ parcel.tracking_number }}</h2>
+
+    <p><strong>Sender:</strong> {{ parcel.receiver_name }}</p>
+    <p><strong>Address:</strong> {{ parcel.receiver_address }}</p>
+    <p><strong>Phone:</strong> {{ parcel.receiver_phone }}</p>
+    <p><strong>Weight:</strong> {{ parcel.weight_kg }} кг</p>
+    <p><strong>Price:</strong> {{ parcel.price }}</p>
+    <p><strong>Status:</strong> {{ parcel.get_status_display }}</p>
+
+    <h3>Status history</h3>
+    <ul>
+        {% for record in history %}
+            <li>
+                {{ record.changed_at }}:
+                {{ record.old_status }} → {{ record.new_status }}
+                {% if record.changed_by %} ({{ record.changed_by.username }}){% endif %}
+            </li>
+        {% empty %}
+            <li>No history for now :(</li>
+        {% endfor %}
+    </ul>
+{% endblock %}

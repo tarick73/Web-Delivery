@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+
+{% block title %}All packages{% endblock %}
+
+{% block content %}
+    <h2>All parcels (for staff)</h2>
+
+    <form method="get">
+        <label>Filter by status:
+            <select name="status">
+                <option value="">all</option>
+                <option value="created">Created</option>
+                <option value="accepted">Accepted</option>
+                <option value="in_transit">In transit</option>
+                <option value="out_for_delivery">Courier is delivering </option>
+                <option value="delivered">Delivered</option>
+                <option value="canceled">Canceled</option>
+            </select>
+        </label>
+        <button type="submit">Filter</button>
+    </form>
+
+    <table border="1" cellpadding="5">
+        <tr>
+            <th>Track number</th>
+            <th>sender</th>
+            <th>recipient</th>
+            <th>Status</th>
+            <th>Created</th>
+        </tr>
+        {% for parcel in parcels %}
+            <tr>
+                <td>
+                    <a href="{% url 'staff_parcel_detail' parcel.tracking_number %}">
+                        {{ parcel.tracking_number }}
+                    </a>
+                </td>
+                <td>{{ parcel.sender.username }}</td>
+                <td>{{ parcel.receiver_name }}</td>
+                <td>{{ parcel.get_status_display }}</td>
+                <td>{{ parcel.created_at }}</td>
+            </tr>
+        {% empty %}
+            <tr><td colspan="5">No packages for you :(</td></tr>
+        {% endfor %}
+    </table>
+{% endblock %}

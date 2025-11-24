@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+
+{% block title %}Main page{% endblock %}
+
+{% block content %}
+    <h1>Delivery service</h1>
+
+    {% if not user.is_authenticated %}
+        <p><a href="{% url 'login' %}">Login</a> or <a href="{% url 'register' %}">register as a client</a>.</p>
+    {% else %}
+        <p><a href="{% url 'dashboard' %}">Go to dashboard</a></p>
+    {% endif %}
+{% endblock %}

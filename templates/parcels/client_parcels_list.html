@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block title %}My parcels{% endblock %}
+
+{% block content %}
+    <h2>My parcels</h2>
+    <p><a href="{% url 'client_parcel_create' %}">Create new parcel</a></p>
+
+    <table border="1" cellpadding="5">
+        <tr>
+            <th>Track number</th>
+            <th>Sender</th>
+            <th>Status</th>
+            <th>Price</th>
+            <th>Created</th>
+        </tr>
+        {% for parcel in parcels %}
+            <tr>
+                <td><a href="{% url 'client_parcel_detail' parcel.tracking_number %}">
+                    {{ parcel.tracking_number }}
+                </a></td>
+                <td>{{ parcel.receiver_name }}</td>
+                <td>{{ parcel.get_status_display }}</td>
+                <td>{{ parcel.price }}</td>
+                <td>{{ parcel.created_at }}</td>
+            </tr>
+        {% empty %}
+            <tr><td colspan="5">No parcels yet</td></tr>
+        {% endfor %}
+    </table>
+{% endblock %}
